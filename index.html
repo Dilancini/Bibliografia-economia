@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bibliografía Economía</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f6f8;
+    }
+
+    h1 {
+      text-align: center;
+      color: #003366;
+    }
+
+    .contenedor {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .buscador {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .seccion {
+      background-color: #eaf2fb;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .libro {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 5px solid #003366;
+      border-radius: 6px;
+      transition: transform 0.2s;
+    }
+
+    .libro:hover {
+      transform: scale(1.02);
+    }
+
+    .libro h3 {
+      margin: 0;
+      color: #0055aa;
+      font-size: 16px;
+    }
+
+    .libro p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="contenedor">
+
+    <h1>Libros sobre economía</h1>
+
+    <!-- BUSCADOR -->
+    <div class="buscador">
+      <input type="text" id="busqueda" placeholder="Buscar libro por título o autor...">
+    </div>
+
+    <div class="seccion" id="listaLibros">
+
+      <div class="libro">
+        <h3>
+        <a href= "https://www.google.com.co/books/edition/Diccionario_de_Economia_Publica/kSk4AwAAQBAJ" target="_black">
+        Diccionario de Economia Publica
+        </a>
+        </h3>
+        <a>Autor: Álvarez García, Santiago</a>
+        <p>ISBN: 9788496877412</p>
+        <p>Año: 2010</p>
+      </div>
+
+     <div class="libro">
+       <h3>
+       <a href="https://www.google.com/books/edition/Econom%C3%ADa_y_psicolog%C3%ADa/s49IDwAAQBAJ" target="_blank">
+       Economía y psicología
+       </a>
+       </h3>
+       <p><strong>Autor:</strong> Campos Vázquez, Raymundo Miguel</p>
+       <p><strong>ISBN:</strong> 9786071650887</p>
+       <p><strong>Año:</strong> 2017</p>
+       </div>
+
+       <div class="libro">
+       <h3>
+       <a href="https://www.google.com.co/books/edition/The_Latin_American_Economies/1oewAAAAIAAJ" target="_blank">
+       The Latin American Economies: Growth and the Export Sector, 1880–1930
+       </a>
+       </h3>
+       <p><strong>Autor:</strong> Cardoso de Mello, João Manuel</p>
+       <p><strong>ISBN:</strong> 9780841907713</p>
+       <p><strong>Año:</strong> 1985</p>
+       </div>
+
+      <div class="libro">
+      <h3>
+      <a href="https://www.google.com.co/books/edition/La_otra_clase_de_Econom%C3%ADa/gH_ZDwAAQBAJ?hl=es&gbpv=0" target="_blank">
+      La otra clase de Economía
+      </a>
+      </h3>
+      <p><strong>Autor:</strong> Sande Edreira, Jose</p>
+      <p><strong>ISBN:</strong> 9788412169836</p>
+      <p><strong>Año:</strong> 2020</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!--  SCRIPT BUSCADOR -->
+  <script>
+    const input = document.getElementById("busqueda");
+    const libros = document.querySelectorAll(".libro");
+
+    input.addEventListener("keyup", function() {
+      const texto = input.value.toLowerCase();
+
+      libros.forEach(libro => {
+        const contenido = libro.textContent.toLowerCase();
+
+        if (contenido.includes(texto)) {
+          libro.style.display = "block";
+        } else {
+          libro.style.display = "none";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
